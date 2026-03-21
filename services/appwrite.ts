@@ -49,3 +49,20 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
     throw err;
   }
 };
+
+export const getTrendingMovies = async (): Promise<
+  TrendingMovie[] | undefined
+> => {
+  try {
+    const result = await database.listDocuments({
+      databaseId: DATABASE_ID,
+      collectionId: TABLE_ID,
+      queries: [Query.limit(5), Query.orderDesc("count")],
+    });
+
+    return result.documents as unknown as TrendingMovie[];
+  } catch (error) {
+    console.log(error);
+    return undefined;
+  }
+};
